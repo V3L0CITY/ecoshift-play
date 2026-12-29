@@ -89,7 +89,20 @@ body {
 	text-align: center;
 	z-index: 1;
 }
-		</style>
+
+body {
+ display: grid;
+ place-items: center;
+ width: 100vw;
+ height: 100vh;
+ height: 100dvh;
+ background: radial-gradient(ellipse at 50% 10%, #416863, #123733 75%);
+}
+#canvas { box-shadow: 0 0 55px #051b1a88; touch-action: none; }
+#status { color: #153732; font: 500 18px Georgia, serif; }
+#status-progress { width: min(200px, 54vw); margin: 36px auto 0; top: 50%; accent-color: #426c60; }
+#status:before { content: "Valley Wakes"; letter-spacing: .08em; margin-bottom: 12px; }
+</style>
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
 
@@ -111,7 +124,19 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":5126120,"index.wasm":37700666},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const canvas = document.getElementById('canvas');
+function fitPortrait() {
+    const width = Math.min(innerWidth, innerHeight * 9/16);
+    const height = Math.min(innerHeight, width * 2.25);
+    const scale = Math.min(devicePixelRatio || 1, 2);
+    canvas.width = Math.round(width * scale);
+    canvas.height = Math.round(height * scale);
+    canvas.style.width = width + 'px';
+    canvas.style.height = height + 'px';
+}
+fitPortrait();
+window.addEventListener('resize', fitPortrait);
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"mainPack":"journey-8ff8ac3.pck","emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"journey-8ff8ac3.pck":7784312,"index.wasm":37700666},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
@@ -194,7 +219,7 @@ const engine = new Engine(GODOT_CONFIG);
 			});
 		} else {
 			// Display the message as usual
-			const missingMsg = 'Error\nThe following features required to run Godot projects on the Web are missing:\n';
+			const missingMsg = 'Open the playtest in a current browser with WebGL 2 enabled.\nMissing features\n';
 			displayFailureNotice(missingMsg + missing.join('\n'));
 		}
 	} else {
